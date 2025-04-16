@@ -1,12 +1,70 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+
+import { Button } from "@/components/ui/button";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import AboutSection from "@/components/AboutSection";
+import SkillsSection from "@/components/SkillsSection";
+import ExperienceSection from "@/components/ExperienceSection";
+import ProjectsSection from "@/components/ProjectsSection";
+import ContactSection from "@/components/ContactSection";
+import { ArrowDown } from "lucide-react";
 
 const Index = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-gray-600">Start building your amazing project here!</p>
-      </div>
+    <div className="min-h-screen flex flex-col">
+      <Header />
+      
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="min-h-[calc(100vh-4rem)] flex items-center bg-background">
+          <div className="container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+              <div className="flex flex-col justify-center">
+                <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                  Hi, I'm <span className="text-primary">Your Name</span>
+                </h1>
+                <p className="text-xl md:text-2xl mb-6 text-muted-foreground">
+                  Professional Title | Industry Expert
+                </p>
+                <p className="text-muted-foreground mb-6">
+                  I build exceptional and accessible digital experiences for the web.
+                </p>
+                <div className="flex gap-4">
+                  <Button asChild>
+                    <a href="#contact">Contact Me</a>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <a href="#projects">View Projects</a>
+                  </Button>
+                </div>
+              </div>
+              <div className="hidden lg:flex items-center justify-center">
+                <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20">
+                  <img 
+                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1587&auto=format&fit=crop" 
+                    alt="Profile"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+            
+            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+              <a href="#about" aria-label="Scroll down">
+                <ArrowDown className="h-8 w-8" />
+              </a>
+            </div>
+          </div>
+        </section>
+        
+        <AboutSection />
+        <SkillsSection />
+        <ExperienceSection />
+        <ProjectsSection />
+        <ContactSection />
+      </main>
+      
+      <Footer />
     </div>
   );
 };
