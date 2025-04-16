@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase } from "lucide-react";
 
@@ -51,28 +50,28 @@ const ExperienceSection = () => {
   return (
     <section id="experience" className="py-16 bg-muted/50">
       <div className="container">
-        <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
+        <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3">
           <Briefcase className="h-8 w-8 text-primary" />
           Professional Experience
         </h2>
         <div className="space-y-6">
           {experiences.map((exp, index) => (
             <Card key={index} className="hover:shadow-md transition-shadow">
-              <CardHeader className="flex flex-row items-start gap-4">
+              <CardHeader className="flex flex-row items-center gap-4 pb-3">
                 <div className="bg-muted p-2 rounded-md">
-                  <Briefcase className="h-5 w-5" />
+                  <Briefcase className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <CardTitle>{exp.title}</CardTitle>
-                  <CardDescription className="flex flex-col md:flex-row md:items-center gap-2">
+                  <CardTitle className="text-xl mb-1">{exp.title}</CardTitle>
+                  <CardDescription className="flex flex-col md:flex-row md:items-center gap-2 text-sm">
                     <span>{exp.company}</span>
                     <span className="hidden md:block">•</span>
-                    <span>{exp.period}</span>
+                    <span className="text-muted-foreground">{exp.period}</span>
                   </CardDescription>
                 </div>
               </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">{exp.description}</p>
+              <CardContent className="pt-0">
+                <p className="text-muted-foreground text-base">{exp.description}</p>
               </CardContent>
             </Card>
           ))}
@@ -83,4 +82,3 @@ const ExperienceSection = () => {
 };
 
 export default ExperienceSection;
-
