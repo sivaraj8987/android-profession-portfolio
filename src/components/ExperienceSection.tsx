@@ -6,32 +6,44 @@ const experiences = [
   {
     title: "Senior Support Specialist",
     company: "NielsenIQ",
-    period: "Current",
+    period: "Jan 2023 - Jan 2025",
     description: "Providing technical support and expertise for Android applications, troubleshooting complex issues, and collaborating with cross-functional teams to deliver optimal solutions."
   },
   {
     title: "Senior Software Engineer",
-    company: "L&T Technology Services",
-    period: "Previous",
+    company: "L&T Technology Services Limited",
+    period: "Mar 2020 - Jan 2023",
     description: "Led Android application development using Kotlin and Java, implemented MVVM architecture with Jetpack components, and integrated REST APIs for efficient data handling."
   },
   {
     title: "Associate Tech Lead",
-    company: "TechMango & Vijay Global Services",
-    period: "Previous",
+    company: "TechMango Technology Services",
+    period: "Apr 2018 - Mar 2020",
     description: "Managed development teams, established coding standards, mentored junior developers, and implemented Firebase and SQLite solutions for data management."
   },
   {
-    title: "Support Engineer",
-    company: "Huawei",
-    period: "Previous",
-    description: "Provided technical support for HMS Core integration, assisted developers with SDK implementation, and resolved complex compatibility issues."
+    title: "Associate Tech Lead",
+    company: "Vijay Global Services",
+    period: "Apr 2014 - Mar 2018",
+    description: "Oversaw technical projects, coordinated with cross-functional teams, and ensured high-quality software development and delivery."
   },
   {
-    title: "Multimedia Developer",
-    company: "e-Animedia, Hard-n-Soft, Nanonino",
-    period: "Previous",
-    description: "Developed interactive Flash applications and multimedia content, focusing on user experience and performance optimization."
+    title: "Flash and HTML5 Programmer",
+    company: "e-Animedia Solutions Private Ltd.",
+    period: "Dec 2013 - Mar 2014",
+    description: "Developed interactive multimedia content using Flash and HTML5, focusing on user experience and performance optimization."
+  },
+  {
+    title: "New Media Programmer",
+    company: "Hard-n-Soft Technologies Private Ltd.",
+    period: "Jan 2011 - Nov 2013",
+    description: "Created innovative digital media solutions, worked on cross-platform development, and maintained high standards of code quality."
+  },
+  {
+    title: "Flash Programmer and Designer",
+    company: "Nanonino Inc.",
+    period: "Aug 2010 - Jan 2011",
+    description: "Designed and developed interactive Flash-based applications, focusing on creative and engaging user interfaces."
   }
 ];
 
@@ -71,3 +83,4 @@ const ExperienceSection = () => {
 };
 
 export default ExperienceSection;
+
