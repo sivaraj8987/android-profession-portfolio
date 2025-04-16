@@ -4,30 +4,45 @@ import { Briefcase } from "lucide-react";
 
 const experiences = [
   {
-    title: "Senior Developer",
-    company: "Tech Corp",
-    period: "2020 - Present",
-    description: "Lead development of web applications using React and Node.js. Collaborated with cross-functional teams to deliver high-quality solutions that meet business requirements."
+    title: "Senior Support Specialist",
+    company: "NielsenIQ",
+    period: "Current",
+    description: "Providing technical support and expertise for Android applications, troubleshooting complex issues, and collaborating with cross-functional teams to deliver optimal solutions."
   },
   {
-    title: "Software Engineer",
-    company: "Digital Solutions",
-    period: "2018 - 2020",
-    description: "Developed and maintained web applications. Implemented new features and improved existing functionality. Collaborated with designers and product managers."
+    title: "Senior Software Engineer",
+    company: "L&T Technology Services",
+    period: "Previous",
+    description: "Led Android application development using Kotlin and Java, implemented MVVM architecture with Jetpack components, and integrated REST APIs for efficient data handling."
   },
   {
-    title: "Junior Developer",
-    company: "Web Innovations",
-    period: "2016 - 2018",
-    description: "Assisted in front-end development using HTML, CSS, and JavaScript. Participated in code reviews and testing procedures."
+    title: "Associate Tech Lead",
+    company: "TechMango & Vijay Global Services",
+    period: "Previous",
+    description: "Managed development teams, established coding standards, mentored junior developers, and implemented Firebase and SQLite solutions for data management."
+  },
+  {
+    title: "Support Engineer",
+    company: "Huawei",
+    period: "Previous",
+    description: "Provided technical support for HMS Core integration, assisted developers with SDK implementation, and resolved complex compatibility issues."
+  },
+  {
+    title: "Multimedia Developer",
+    company: "e-Animedia, Hard-n-Soft, Nanonino",
+    period: "Previous",
+    description: "Developed interactive Flash applications and multimedia content, focusing on user experience and performance optimization."
   }
 ];
 
 const ExperienceSection = () => {
   return (
-    <section id="experience" className="py-16 bg-background">
+    <section id="experience" className="py-16 bg-muted/50">
       <div className="container">
-        <h2 className="text-3xl font-bold mb-6 text-center">Work Experience</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
+          <Briefcase className="h-8 w-8 text-primary" />
+          Professional Experience
+        </h2>
         <div className="space-y-6">
           {experiences.map((exp, index) => (
             <Card key={index} className="hover:shadow-md transition-shadow">

@@ -1,14 +1,22 @@
 
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
+import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { Download, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
 
 const Header = () => {
+  const { theme, setTheme } = useTheme();
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="font-bold text-xl">
-          Portfolio
+          Sivaraj Rajendran
         </Link>
 
         <div className="hidden md:flex">
@@ -50,9 +58,27 @@ const Header = () => {
           </NavigationMenu>
         </div>
 
-        <Button asChild>
-          <a href="#contact">Contact</a>
-        </Button>
+        <div className="flex items-center gap-4">
+          <Button 
+            variant="outline" 
+            size="icon" 
+            onClick={toggleTheme} 
+            title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {theme === "dark" ? (
+              <Sun className="h-[1.2rem] w-[1.2rem]" />
+            ) : (
+              <Moon className="h-[1.2rem] w-[1.2rem]" />
+            )}
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+          <Button asChild>
+            <a href="/Resume_Sivaraj_Android_Developer_2025.pdf" download className="flex items-center gap-2">
+              <Download className="h-4 w-4" />
+              <span className="hidden sm:inline">Download Resume</span>
+            </a>
+          </Button>
+        </div>
       </div>
     </header>
   );

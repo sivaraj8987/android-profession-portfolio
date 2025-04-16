@@ -1,33 +1,62 @@
 
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { User, Code, Briefcase } from "lucide-react";
+
+const skills = [
+  "Android SDK", "Kotlin", "Java", "MVVM", "Jetpack Components", 
+  "Firebase", "SQLite", "Room", "Retrofit", "Material UI", 
+  "Git", "Jira", "Postman"
+];
 
 const AboutSection = () => {
   return (
     <section id="about" className="py-16 bg-background">
       <div className="container">
-        <h2 className="text-3xl font-bold mb-6 text-center">About Me</h2>
+        <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
+          <User className="h-8 w-8 text-primary" />
+          About Me
+        </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           <div>
             <Card>
               <CardContent className="p-6">
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1587&auto=format&fit=crop"
-                  alt="Profile"
+                  alt="Sivaraj Rajendran"
                   className="rounded-lg w-full h-auto object-cover"
                 />
               </CardContent>
             </Card>
           </div>
           <div>
-            <h3 className="text-2xl font-semibold mb-4">Hi, I'm <span className="text-primary">Your Name</span></h3>
-            <p className="text-muted-foreground mb-4">
-              I am a passionate professional with expertise in [Your Field]. With [X] years of experience, 
-              I specialize in delivering high-quality solutions that meet client needs and business objectives.
+            <h3 className="text-2xl font-semibold mb-4">Hi, I'm <span className="text-primary">Sivaraj Rajendran</span></h3>
+            <p className="text-muted-foreground mb-6">
+              I am a Senior Android Developer with over 14 years of IT experience, including 8+ years 
+              specifically in Android app development. My expertise focuses on Android SDK, Kotlin, Java, MVVM,
+              Firebase, REST APIs, app optimization, team collaboration, and cross-functional development.
             </p>
-            <p className="text-muted-foreground">
-              I am dedicated to continuous learning and staying current with industry trends. 
-              My goal is to leverage my skills and experience to create meaningful impact through my work.
-            </p>
+            <div className="mb-6">
+              <div className="flex items-center gap-2 mb-3">
+                <Code className="h-5 w-5 text-primary" />
+                <h4 className="text-lg font-medium">Technical Skills</h4>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {skills.map((skill, index) => (
+                  <Badge key={index} variant="secondary" className="text-sm">{skill}</Badge>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Briefcase className="h-5 w-5 text-primary" />
+                <h4 className="text-lg font-medium">Professional Focus</h4>
+              </div>
+              <p className="text-muted-foreground">
+                Building scalable, high-performance Android applications with a focus on clean architecture,
+                maintainability, and excellent user experience.
+              </p>
+            </div>
           </div>
         </div>
       </div>

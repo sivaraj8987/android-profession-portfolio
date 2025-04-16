@@ -8,20 +8,20 @@ const Footer = () => {
     <footer className="bg-muted py-8">
       <div className="container flex flex-col md:flex-row justify-between items-center">
         <div className="mb-4 md:mb-0">
-          <p className="text-muted-foreground">&copy; {currentYear} Your Name. All rights reserved.</p>
+          <p className="text-muted-foreground">&copy; {currentYear} Sivaraj Rajendran. All rights reserved.</p>
         </div>
         
         <div className="flex space-x-4">
-          <a href="#" className="hover:text-primary transition-colors" aria-label="Email">
+          <a href="mailto:sivaraj4official@gmail.com" className="hover:text-primary transition-colors" aria-label="Email">
             <Mail className="h-5 w-5" />
           </a>
-          <a href="#" className="hover:text-primary transition-colors" aria-label="GitHub">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" aria-label="GitHub">
             <Github className="h-5 w-5" />
           </a>
-          <a href="#" className="hover:text-primary transition-colors" aria-label="LinkedIn">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" aria-label="LinkedIn">
             <Linkedin className="h-5 w-5" />
           </a>
-          <a href="#" className="hover:text-primary transition-colors" aria-label="Twitter">
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" aria-label="Twitter">
             <Twitter className="h-5 w-5" />
           </a>
         </div>
