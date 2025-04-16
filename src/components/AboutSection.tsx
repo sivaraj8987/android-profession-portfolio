@@ -22,7 +22,7 @@ const AboutSection = () => {
             <Card>
               <CardContent className="p-6">
                 <img 
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1587&auto=format&fit=crop"
+                  src="/lovable-uploads/edd10ce5-8d0a-4ad9-84c5-3b2aeaae49c0.png"
                   alt="Sivaraj Rajendran"
                   className="rounded-lg w-full h-auto object-cover"
                 />

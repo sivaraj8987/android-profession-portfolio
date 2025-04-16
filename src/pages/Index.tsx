@@ -48,7 +48,7 @@ const Index = () => {
               <div className="hidden lg:flex items-center justify-center">
                 <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-primary/20">
                   <img 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1587&auto=format&fit=crop" 
+                    src="/lovable-uploads/edd10ce5-8d0a-4ad9-84c5-3b2aeaae49c0.png" 
                     alt="Sivaraj Rajendran"
                     className="w-full h-full object-cover"
                   />
