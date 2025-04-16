@@ -1,6 +1,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
-import { Code, Database, Layout, Smartphone, Bolt, Git, FileCode } from "lucide-react";
+import { Code, Database, Layout, Smartphone, Bolt, Github, FileCode } from "lucide-react";
 
 const skills = [
   { 
@@ -31,7 +31,7 @@ const skills = [
   { 
     name: "Development Tools", 
     description: "Git, Jira, Postman, Android Studio, Gradle", 
-    icon: <Git className="h-8 w-8 text-primary" />
+    icon: <Github className="h-8 w-8 text-primary" />
   },
   { 
     name: "API Integration", 
