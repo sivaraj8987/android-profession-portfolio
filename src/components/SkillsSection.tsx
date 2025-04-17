@@ -48,7 +48,7 @@ const SkillsSection = () => {
     ref={ref} 
     className={`py-16 transition-all duration-1000 transform 
       ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-      <div className="container">
+      <div className="section-container">
         <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
           <Code className="h-8 w-8 text-primary" />
           Skills & Expertise
