@@ -17,7 +17,7 @@ const Index = () => {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="min-h-[calc(100vh-4rem)] flex items-center bg-background">
-          <div className="container">
+          <div className="section-container">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div className="flex flex-col justify-center">
                 <h1 className="text-4xl md:text-5xl font-bold mb-6">
