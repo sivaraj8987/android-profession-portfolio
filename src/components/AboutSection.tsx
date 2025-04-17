@@ -1,7 +1,7 @@
-
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { User, Code, Briefcase } from "lucide-react";
+import { useInView } from "@/hooks/useInView";
 
 const skills = [
   "Android SDK", "Kotlin", "Java", "MVVM", "Jetpack Components", 
@@ -10,8 +10,15 @@ const skills = [
 ];
 
 const AboutSection = () => {
+  const { ref, isInView } = useInView();
+
   return (
-    <section id="about" className="py-16 bg-background">
+    <section 
+      id="about" 
+      ref={ref}
+      className={`py-16 bg-background transition-all duration-1000 transform 
+        ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+    >
       <div className="container">
         <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
           <User className="h-8 w-8 text-primary" />

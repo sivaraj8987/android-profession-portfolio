@@ -1,7 +1,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Code, Database, Layout, Smartphone, Bolt, Github, FileCode } from "lucide-react";
-
+import { useInView } from "@/hooks/useInView";
 const skills = [
   { 
     name: "Android SDK", 
@@ -41,8 +41,13 @@ const skills = [
 ];
 
 const SkillsSection = () => {
+  const { ref, isInView } = useInView();
   return (
-    <section id="skills" className="py-16 bg-background">
+    <section 
+    id="skills" 
+    ref={ref} 
+    className={`py-16 transition-all duration-1000 transform 
+      ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
       <div className="container">
         <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
           <Code className="h-8 w-8 text-primary" />

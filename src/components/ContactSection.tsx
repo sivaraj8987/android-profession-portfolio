@@ -6,11 +6,13 @@ import { Label } from "@/components/ui/label";
 import { Mail, MessageSquare, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/components/ui/use-toast";
+import { useInView } from "@/hooks/useInView";
 
 const ContactSection = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const { ref, isInView } = useInView();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +28,12 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-16 bg-muted/50">
+    <section 
+    id="contact" 
+    ref={ref}
+    className={`py-16 transition-all duration-1000 transform 
+      ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+      >
       <div className="container">
         <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
           <Mail className="h-8 w-8 text-primary" />

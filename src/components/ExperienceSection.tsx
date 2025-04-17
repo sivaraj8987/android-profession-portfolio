@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase } from "lucide-react";
+import { useInView } from "@/hooks/useInView";
 
 const experiences = [
   {
@@ -47,8 +48,14 @@ const experiences = [
 ];
 
 const ExperienceSection = () => {
+  const { ref, isInView } = useInView();
   return (
-    <section id="experience" className="py-16 bg-muted/50">
+    <section
+      id="experience"
+      ref={ref}
+      className={`py-16 transition-all duration-1000 transform 
+        ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+    >
       <div className="container">
         <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-3">
           <Briefcase className="h-8 w-8 text-primary" />

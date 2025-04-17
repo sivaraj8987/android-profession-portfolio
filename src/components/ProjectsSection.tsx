@@ -2,6 +2,7 @@
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Code, Smartphone } from "lucide-react";
+import { useInView } from "@/hooks/useInView";
 
 const projects = [
   {
@@ -43,8 +44,14 @@ const projects = [
 ];
 
 const ProjectsSection = () => {
+  const { ref, isInView } = useInView();
   return (
-    <section id="projects" className="py-16 bg-background">
+    <section 
+    id="projects" 
+    ref={ref}
+    className={`py-16 transition-all duration-1000 transform 
+      ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+      >
       <div className="container">
         <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
           <Smartphone className="h-8 w-8 text-primary" />

@@ -1,9 +1,20 @@
-
 import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Download, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
+
+const scrollToSection = (id: string) => {
+  const element = document.getElementById(id);
+  const offset = 80; // Adjust this value based on your header height
+  const elementPosition = element?.getBoundingClientRect().top ?? 0;
+  const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+  window.scrollTo({
+    top: offsetPosition,
+    behavior: 'smooth'
+  });
+};
 
 const Header = () => {
   const { theme, setTheme } = useTheme();
@@ -25,6 +36,10 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuLink 
                   className={navigationMenuTriggerStyle()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('about');
+                  }}
                   href="#about"
                 >
                   About
@@ -33,6 +48,10 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuLink 
                   className={navigationMenuTriggerStyle()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('skills');
+                  }}
                   href="#skills"
                 >
                   Skills
@@ -41,6 +60,10 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuLink 
                   className={navigationMenuTriggerStyle()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('experience');
+                  }}
                   href="#experience"
                 >
                   Experience
@@ -49,11 +72,28 @@ const Header = () => {
               <NavigationMenuItem>
                 <NavigationMenuLink 
                   className={navigationMenuTriggerStyle()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('projects');
+                  }}
                   href="#projects"
                 >
                   Projects
                 </NavigationMenuLink>
               </NavigationMenuItem>
+
+              <NavigationMenuItem>
+                <NavigationMenuLink 
+                  className={navigationMenuTriggerStyle()}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection('contact');
+                  }}
+                  href="#contact"
+                >
+                  Contact
+                </NavigationMenuLink>
+                </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
         </div>
