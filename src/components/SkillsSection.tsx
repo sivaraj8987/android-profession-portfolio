@@ -53,7 +53,7 @@ const SkillsSection = () => {
           <Code className="h-8 w-8 text-primary" />
           Skills & Expertise
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 place-items-center">
           {skills.map((skill, index) => (
             <Card key={index} className="hover:shadow-lg transition-shadow">
               <CardContent className="flex flex-col items-center text-center p-6">
