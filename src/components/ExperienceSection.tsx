@@ -5,6 +5,12 @@ import { useInView } from "@/hooks/useInView";
 
 const experiences = [
   {
+    title: "Senior Android Developer",
+    company: "Teamlease Digital Pvt Ltd",
+    period: "May 2025 - Present",
+    description: "Responsibilities to work with Cognizant Projects"
+  },
+  {
     title: "Senior Support Specialist",
     company: "NielsenIQ",
     period: "Jan 2023 - Jan 2025",
