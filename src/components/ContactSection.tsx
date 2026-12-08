@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, MessageSquare, Phone, MapPin } from "lucide-react";
+import { Textarea } from "@/components/ui/textarea";
+import { Mail, Phone, MapPin, Send, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { toast } from "@/components/ui/use-toast";
 import { useInView } from "@/hooks/useInView";
@@ -28,93 +29,126 @@ const ContactSection = () => {
   };
 
   return (
-    <section 
-    id="contact" 
-    ref={ref}
-    className={`py-16 transition-all duration-1000 transform 
-      ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
-      >
+    <section
+      id="contact"
+      ref={ref}
+      className={`relative py-20 transition-all duration-1000 transform ${
+        isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+      }`}
+    >
       <div className="section-container">
-        <h2 className="text-3xl font-bold mb-6 text-center flex items-center justify-center gap-2">
-          <Mail className="h-8 w-8 text-primary" />
-          Contact Me
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card>
-            <CardContent className="p-6">
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input 
-                    id="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <Input 
-                    id="email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="your.email@example.com"
-                    required
-                  />
-                </div>
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <textarea 
-                    id="message"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="How can I help you?"
-                    className="w-full min-h-[150px] rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full">Send Message</Button>
-              </form>
-            </CardContent>
-          </Card>
-          
-          <div className="space-y-6">
-            <h3 className="text-xl font-semibold mb-4">Get In Touch</h3>
-            <p className="text-muted-foreground mb-6">
-              I'm interested in freelance opportunities and collaboration on Android application development projects. 
-              Feel free to reach out if you have any questions or would like to discuss potential opportunities!
-            </p>
-            
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="bg-primary/10 p-2 rounded-full">
-                  <Mail className="h-5 w-5 text-primary" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium">Email</p>
-                  <p className="text-muted-foreground">sivaraj4official@gmail.com</p>
-                </div>
+        <div className="text-center mb-12">
+          <span className="section-badge mb-3">
+            <Mail className="h-3.5 w-3.5" />
+            Let&apos;s Connect
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold">
+            Contact <span className="gradient-text">Me</span>
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 relative group">
+            <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 opacity-20 blur transition-opacity group-hover:opacity-35" />
+            <Card className="relative rounded-2xl border-border/70 bg-card/90 backdrop-blur-sm">
+              <CardContent className="p-6 sm:p-8">
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">Name</Label>
+                      <Input
+                        id="name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Your name"
+                        className="rounded-xl"
+                        required
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="your.email@example.com"
+                        className="rounded-xl"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message">Message</Label>
+                    <Textarea
+                      id="message"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="How can I help you?"
+                      className="min-h-[160px] rounded-xl"
+                      required
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-md shadow-emerald-500/20 hover:opacity-95 border-0"
+                  >
+                    <Send className="h-4 w-4 mr-2" />
+                    Send Message
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-6">
+              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
+                <Sparkles className="h-4 w-4" />
+                Open to Work &amp; Freelance
               </div>
-              
-              <div className="flex items-center gap-3">
-                <div className="bg-primary/10 p-2 rounded-full">
-                  <Phone className="h-5 w-5 text-primary" />
+              <h3 className="text-xl font-bold mb-2">Get In Touch</h3>
+              <p className="text-muted-foreground text-sm leading-relaxed">
+                I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
+                or call if you&apos;d like to talk about working together.
+              </p>
+            </div>
+
+            <div className="space-y-3.5">
+              <a
+                href="mailto:sivaraj4official@gmail.com"
+                className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4 transition-all hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                  <Mail className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Phone</p>
-                  <p className="text-muted-foreground">+91 9787492903 / +91 9600807888</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Email</p>
+                  <p className="text-sm font-medium">sivaraj4official@gmail.com</p>
                 </div>
-              </div>
-              
-              <div className="flex items-center gap-3">
-                <div className="bg-primary/10 p-2 rounded-full">
-                  <MapPin className="h-5 w-5 text-primary" />
+              </a>
+
+              <a
+                href="tel:+919787492903"
+                className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4 transition-all hover:-translate-y-0.5 hover:border-cyan-500/40 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+                  <Phone className="h-5 w-5" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium">Address</p>
-                  <p className="text-muted-foreground">Singaperumalkoil, Chengalpattu</p>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Phone</p>
+                  <p className="text-sm font-medium">+91 9787492903 / +91 9600807888</p>
+                </div>
+              </a>
+
+              <div className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400">
+                  <MapPin className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Location</p>
+                  <p className="text-sm font-medium">Maraimalainagar, Chengalpattu, TN</p>
                 </div>
               </div>
             </div>
