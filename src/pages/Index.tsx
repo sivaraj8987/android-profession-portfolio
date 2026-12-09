@@ -87,7 +87,6 @@ const Index = () => {
                 </div>
 
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-5">
-                  Hi, I&apos;m{" "}
                   <span className="gradient-text">Sivaraj Rajendran</span>
                 </h1>
 
