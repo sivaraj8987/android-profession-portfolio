@@ -3,6 +3,42 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Briefcase, Calendar } from "lucide-react";
 import { useInView } from "@/hooks/useInView";
 
+const MONTH_INDEX: Record<string, number> = {
+  Jan: 0,
+  Feb: 1,
+  Mar: 2,
+  Apr: 3,
+  May: 4,
+  Jun: 5,
+  Jul: 6,
+  Aug: 7,
+  Sep: 8,
+  Oct: 9,
+  Nov: 10,
+  Dec: 11,
+};
+
+/** Computes an inclusive human-readable duration (e.g. "1 yr 5 mos") from "Mon YYYY - Mon YYYY". */
+const getDurationLabel = (period: string): string | null => {
+  const match = period.match(/^([A-Za-z]{3})\s+(\d{4})\s*-\s*([A-Za-z]{3})\s+(\d{4})$/);
+  if (!match) return null;
+
+  const [, startMonth, startYearStr, endMonth, endYearStr] = match;
+  const startIdx = MONTH_INDEX[startMonth];
+  const endIdx = MONTH_INDEX[endMonth];
+  if (startIdx === undefined || endIdx === undefined) return null;
+
+  const totalMonths = (Number(endYearStr) - Number(startYearStr)) * 12 + (endIdx - startIdx) + 1;
+  if (totalMonths <= 0) return null;
+
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts: string[] = [];
+  if (years > 0) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (months > 0) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+  return parts.join(" ");
+};
+
 const experiences = [
   {
     title: "Senior Android Developer",
@@ -113,40 +149,50 @@ const ExperienceSection = () => {
           <div className="absolute left-2.5 sm:left-3.5 top-2 bottom-2 w-1 rounded-full bg-gradient-to-b from-emerald-500 via-cyan-500 via-violet-500 to-amber-500 opacity-70" />
 
           <div className="space-y-6">
-            {experiences.map((exp, index) => (
-              <div key={index} className="relative">
-                {/* Timeline node */}
-                <span
-                  className={`absolute -left-[25px] sm:-left-[33px] top-6 h-4 w-4 rounded-full ring-4 ${exp.dotColor} shadow-md`}
-                />
+            {experiences.map((exp, index) => {
+              const duration = getDurationLabel(exp.period);
+              return (
+                <div key={index} className="relative">
+                  {/* Timeline node */}
+                  <span
+                    className={`absolute -left-[25px] sm:-left-[33px] top-6 h-4 w-4 rounded-full ring-4 ${exp.dotColor} shadow-md`}
+                  />
 
-                <Card
-                  className={`rounded-2xl border-border/70 bg-card/85 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${exp.accentBorder}`}
-                >
-                  <CardHeader className="pb-3">
-                    <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                      <div>
-                        <CardTitle className="text-xl mb-1">{exp.title}</CardTitle>
-                        <CardDescription className="text-sm font-medium text-foreground/80">
-                          {exp.company}
-                        </CardDescription>
+                  <Card
+                    className={`rounded-2xl border-border/70 bg-card/85 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg ${exp.accentBorder}`}
+                  >
+                    <CardHeader className="pb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                        <div>
+                          <CardTitle className="text-xl mb-1">{exp.title}</CardTitle>
+                          <CardDescription className="text-sm font-medium text-foreground/80">
+                            {exp.company}
+                          </CardDescription>
+                        </div>
+                        <div className="flex flex-wrap sm:flex-col sm:items-end gap-1.5 shrink-0">
+                          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-muted/90 px-3 py-1 text-xs font-medium text-muted-foreground">
+                            <Calendar className="h-3.5 w-3.5 text-primary" />
+                            {exp.period}
+                          </span>
+                          {duration && (
+                            <span className="inline-flex w-fit items-center rounded-full border border-primary/25 bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                              {duration}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-muted/90 px-3 py-1 text-xs font-medium text-muted-foreground">
-                        <Calendar className="h-3.5 w-3.5 text-primary" />
-                        {exp.period}
-                      </span>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="pt-0">
-                    <ul className="space-y-1.5 text-muted-foreground text-sm sm:text-base leading-relaxed list-disc pl-5">
-                      {exp.highlights.map((item, itemIdx) => (
-                        <li key={itemIdx}>{item}</li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </Card>
-              </div>
-            ))}
+                    </CardHeader>
+                    <CardContent className="pt-0">
+                      <ul className="space-y-1.5 text-muted-foreground text-sm sm:text-base leading-relaxed list-disc pl-5">
+                        {exp.highlights.map((item, itemIdx) => (
+                          <li key={itemIdx}>{item}</li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </Card>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
