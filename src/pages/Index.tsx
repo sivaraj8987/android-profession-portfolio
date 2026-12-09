@@ -8,6 +8,7 @@ import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
 import CredentialsSection from "@/components/CredentialsSection";
 import ContactSection from "@/components/ContactSection";
+import ScrollToTopButton from "@/components/ScrollToTopButton";
 import { ArrowDown, Cpu, Download, Flame, Layers, ShieldCheck, Smartphone, Sparkles } from "lucide-react";
 
 const floatingSkills = [
@@ -201,6 +202,7 @@ const Index = () => {
       </main>
 
       <Footer />
+      <ScrollToTopButton />
     </div>
   );
 };
