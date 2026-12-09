@@ -38,7 +38,7 @@ const ContactSection = () => {
       }`}
     >
       <div className="section-container">
-        <div className="text-center mb-12">
+        <div className="text-center mb-10">
           <span className="section-badge mb-3">
             <Mail className="h-3.5 w-3.5" />
             Let&apos;s Connect
@@ -48,12 +48,24 @@ const ContactSection = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 relative group">
+        <div className="mb-8 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-5 sm:p-6">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">
+            <Sparkles className="h-3.5 w-3.5" />
+            Open to Work &amp; Freelance
+          </div>
+          <h3 className="text-xl font-bold mb-1">Get In Touch</h3>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
+            or call if you&apos;d like to talk about working together.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <div className="lg:col-span-7 relative group flex">
             <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 opacity-20 blur transition-opacity group-hover:opacity-35" />
-            <Card className="relative rounded-2xl border-border/70 bg-card/90 backdrop-blur-sm">
-              <CardContent className="p-6 sm:p-8">
-                <form onSubmit={handleSubmit} className="space-y-5">
+            <Card className="relative w-full rounded-2xl border-border/70 bg-card/90 backdrop-blur-sm flex flex-col justify-center">
+              <CardContent className="p-6 sm:p-7">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-2">
                       <Label htmlFor="name">Name</Label>
@@ -86,7 +98,7 @@ const ContactSection = () => {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="How can I help you?"
-                      className="min-h-[160px] rounded-xl"
+                      className="min-h-[145px] rounded-xl"
                       required
                     />
                   </div>
@@ -103,20 +115,7 @@ const ContactSection = () => {
             </Card>
           </div>
 
-          <div className="lg:col-span-5 space-y-5">
-            <div className="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300 mb-2">
-                <Sparkles className="h-4 w-4" />
-                Open to Work &amp; Freelance
-              </div>
-              <h3 className="text-xl font-bold mb-2">Get In Touch</h3>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
-                or call if you&apos;d like to talk about working together.
-              </p>
-            </div>
-
-            <div className="space-y-3.5">
+          <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
               <a
                 href="mailto:sivaraj4official@gmail.com"
                 className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4 transition-all hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md"
@@ -167,7 +166,6 @@ const ContactSection = () => {
                   <p className="text-sm font-medium">Maraimalainagar, Chengalpattu, TN</p>
                 </div>
               </div>
-            </div>
           </div>
         </div>
       </div>
