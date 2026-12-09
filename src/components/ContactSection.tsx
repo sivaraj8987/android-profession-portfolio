@@ -145,7 +145,12 @@ const ContactSection = () => {
                 </div>
               </a>
 
-              <div className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4">
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Maraimalainagar,+Chengalpattu,+TN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4 transition-all hover:-translate-y-0.5 hover:border-violet-500/40 hover:shadow-md"
+              >
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet-500/15 text-violet-600 dark:text-violet-400">
                   <MapPin className="h-5 w-5" />
                 </div>
@@ -153,7 +158,7 @@ const ContactSection = () => {
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Location</p>
                   <p className="text-sm font-medium">Maraimalainagar, Chengalpattu, TN</p>
                 </div>
-              </div>
+              </a>
           </div>
         </div>
 
