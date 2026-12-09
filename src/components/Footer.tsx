@@ -1,5 +1,6 @@
 
 import { Github, Linkedin, Mail } from "lucide-react";
+import WhatsAppIcon, { WHATSAPP_URL } from "@/components/icons/WhatsAppIcon";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -24,6 +25,16 @@ const Footer = () => {
             aria-label="Email"
           >
             <Mail className="h-4 w-4" />
+          </a>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition-all hover:border-green-500/50 hover:bg-green-500/10 hover:text-green-500"
+            aria-label="WhatsApp"
+            title="Chat on WhatsApp"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
           </a>
           <a
             href="https://github.com/sivaraj8987"

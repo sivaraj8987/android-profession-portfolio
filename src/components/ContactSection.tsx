@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Phone, MapPin, Send, Sparkles } from "lucide-react";
+import WhatsAppIcon, { WHATSAPP_URL } from "@/components/icons/WhatsAppIcon";
 import { useState } from "react";
 import { toast } from "@/components/ui/use-toast";
 import { useInView } from "@/hooks/useInView";
@@ -138,7 +139,22 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Phone</p>
-                  <p className="text-sm font-medium">+91 9787492903 / +91 9600807888</p>
+                  <p className="text-sm font-medium">+91 9787492903</p>
+                </div>
+              </a>
+
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 rounded-2xl border border-border/70 bg-card/85 p-4 transition-all hover:-translate-y-0.5 hover:border-green-500/40 hover:shadow-md"
+              >
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-500/15 text-green-600 dark:text-green-400">
+                  <WhatsAppIcon className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">WhatsApp</p>
+                  <p className="text-sm font-medium">Chat on WhatsApp (+91 9787492903)</p>
                 </div>
               </a>
 
