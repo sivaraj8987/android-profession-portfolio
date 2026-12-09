@@ -1,5 +1,5 @@
 
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -26,7 +26,7 @@ const Footer = () => {
             <Mail className="h-4 w-4" />
           </a>
           <a
-            href="https://github.com"
+            href="https://github.com/sivaraj8987"
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition-all hover:border-violet-500/50 hover:bg-violet-500/10 hover:text-violet-500"
@@ -35,22 +35,13 @@ const Footer = () => {
             <Github className="h-4 w-4" />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/sivaraj-rajendran-1084a587"
             target="_blank"
             rel="noopener noreferrer"
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition-all hover:border-cyan-500/50 hover:bg-cyan-500/10 hover:text-cyan-500"
             aria-label="LinkedIn"
           >
             <Linkedin className="h-4 w-4" />
-          </a>
-          <a
-            href="https://twitter.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-background/80 text-muted-foreground transition-all hover:border-sky-500/50 hover:bg-sky-500/10 hover:text-sky-500"
-            aria-label="Twitter"
-          >
-            <Twitter className="h-4 w-4" />
           </a>
         </div>
       </div>
