@@ -157,13 +157,13 @@ const ContactSection = () => {
           </div>
         </div>
 
-        <div className="mt-8 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-5 sm:p-6">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">
+        <div className="mt-8 mx-auto max-w-3xl text-center rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-5 sm:p-6">
+          <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">
             <Sparkles className="h-3.5 w-3.5" />
             Open to Work &amp; Freelance
           </div>
           <h3 className="text-xl font-bold mb-1">Get In Touch</h3>
-          <p className="text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground text-sm leading-relaxed max-w-xl mx-auto">
             I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
             or call if you&apos;d like to talk about working together.
           </p>
