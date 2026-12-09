@@ -48,7 +48,7 @@ const AboutSection = () => {
               <Card className="relative overflow-hidden rounded-2xl border-border/60 bg-card/90 backdrop-blur-sm">
                 <CardContent className="p-3">
                   <img
-                    src="/sivaraj-profile.jpg"
+                    src={`${import.meta.env.BASE_URL}sivaraj-profile.jpg`}
                     alt="Sivaraj Rajendran"
                     className="rounded-xl w-full h-auto object-cover object-top"
                   />

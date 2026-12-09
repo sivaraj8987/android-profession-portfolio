@@ -113,7 +113,7 @@ const Index = () => {
                     size="lg"
                     className="rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25 hover:opacity-95 border-0 px-7"
                   >
-                    <a href="/Resume_Sivaraj_Android_Developer_2025.pdf" download className="flex items-center gap-2">
+                    <a href={`${import.meta.env.BASE_URL}Resume_Sivaraj_Android_Developer_2025.pdf`} download className="flex items-center gap-2">
                       <Download className="h-4 w-4" />
                       Download Resume
                     </a>
@@ -156,7 +156,7 @@ const Index = () => {
                   <div className="relative rounded-full p-1.5 bg-gradient-to-tr from-emerald-500 via-cyan-400 to-violet-500 shadow-2xl">
                     <div className="relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full overflow-hidden bg-background">
                       <img
-                        src="/sivaraj-profile.jpg"
+                        src={`${import.meta.env.BASE_URL}sivaraj-profile.jpg`}
                         alt="Sivaraj Rajendran"
                         className="w-full h-full object-cover object-top"
                       />
