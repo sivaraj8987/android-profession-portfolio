@@ -48,18 +48,6 @@ const ContactSection = () => {
           </h2>
         </div>
 
-        <div className="mb-8 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-5 sm:p-6">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">
-            <Sparkles className="h-3.5 w-3.5" />
-            Open to Work &amp; Freelance
-          </div>
-          <h3 className="text-xl font-bold mb-1">Get In Touch</h3>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
-            or call if you&apos;d like to talk about working together.
-          </p>
-        </div>
-
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 relative group flex">
             <div className="absolute -inset-0.5 rounded-2xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 opacity-20 blur transition-opacity group-hover:opacity-35" />
@@ -167,6 +155,18 @@ const ContactSection = () => {
                 </div>
               </div>
           </div>
+        </div>
+
+        <div className="mt-8 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-emerald-500/10 via-cyan-500/10 to-violet-500/10 p-5 sm:p-6">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300 mb-1.5">
+            <Sparkles className="h-3.5 w-3.5" />
+            Open to Work &amp; Freelance
+          </div>
+          <h3 className="text-xl font-bold mb-1">Get In Touch</h3>
+          <p className="text-muted-foreground text-sm leading-relaxed">
+            I&apos;m open to full-time roles, freelance work, and Android app projects. Feel free to send a message
+            or call if you&apos;d like to talk about working together.
+          </p>
         </div>
       </div>
     </section>
