@@ -113,7 +113,7 @@ const Index = () => {
                     size="lg"
                     className="rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500 text-white shadow-lg shadow-emerald-500/25 hover:opacity-95 border-0 px-7"
                   >
-                    <a href={`${import.meta.env.BASE_URL}Resume_Sivaraj_Android_Developer_2025.pdf`} download className="flex items-center gap-2">
+                    <a href={`${import.meta.env.BASE_URL}Resume_Sivaraj_Rajendran.pdf`} download className="flex items-center gap-2">
                       <Download className="h-4 w-4" />
                       Download Resume
                     </a>
