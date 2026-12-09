@@ -20,12 +20,21 @@ const scrollToSection = (id: string) => {
   const element = document.getElementById(id);
   if (!element) return;
 
-  const offset = 80; // Adjust this value based on your header height
-  const elementPosition = element.getBoundingClientRect().top;
-  const offsetPosition = elementPosition + window.pageYOffset - offset;
+  const header = document.querySelector("header");
+  const headerHeight = header ? header.getBoundingClientRect().height : 64;
+  const paddingTop = parseFloat(window.getComputedStyle(element).paddingTop) || 0;
+  const visibleTopGap = 24;
+  const offset = headerHeight - Math.max(0, paddingTop - visibleTopGap);
+
+  let elementTop = 0;
+  let current: HTMLElement | null = element;
+  while (current) {
+    elementTop += current.offsetTop;
+    current = current.offsetParent as HTMLElement | null;
+  }
 
   window.scrollTo({
-    top: offsetPosition,
+    top: Math.max(0, elementTop - offset),
     behavior: 'smooth'
   });
 };

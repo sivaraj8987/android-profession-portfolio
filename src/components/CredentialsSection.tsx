@@ -68,7 +68,7 @@ const CredentialsSection = () => {
     <section
       id="awards"
       ref={ref}
-      className={`relative py-20 transition-all duration-1000 transform ${
+      className={`relative py-14 md:py-16 transition-all duration-1000 transform ${
         isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       }`}
     >
